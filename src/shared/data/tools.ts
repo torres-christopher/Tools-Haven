@@ -222,8 +222,8 @@ export const tools: ToolsDetails[] = [
       sk: 'Bežecká kalkulačka - tempo, čas a vzdialenosť behu',
     },
     description: {
-      cs: 'Spočítejte tempo, čas nebo vzdálenost běhu. Kalkulačka také odhadne časy na oblíbených závodních tratích a ukáže rozpis mezičasů po kilometrech.',
-      sk: 'Vypočítajte tempo, čas alebo vzdialenosť behu. Kalkulačka tiež odhadne časy na obľúbených pretekárskych tratiach a ukáže rozpis medzičasov po kilometroch.',
+      cs: 'Spočítejte tempo, čas nebo vzdálenost běhu. Kalkulačka převede tempo na rychlost v km/h a odhadne váš čas na 5 km, 10 km, půlmaraton i maraton.',
+      sk: 'Vypočítajte tempo, čas alebo vzdialenosť behu. Kalkulačka prevedie tempo na rýchlosť v km/h a odhadne váš čas na 5 km, 10 km, polmaratón aj maratón.',
     },
     slug: {
       cs: 'bezecka-kalkulacka',

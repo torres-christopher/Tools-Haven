@@ -5,7 +5,7 @@ import type {
 } from './pace-calculator.schema.js'
 
 // Standard race distances
-const STANDARD_RACE_DISTANCES: { id: string; distanceKm: number }[] = [
+export const STANDARD_RACE_DISTANCES: { id: string; distanceKm: number }[] = [
   { id: '400m', distanceKm: 0.4 },
   { id: '800m', distanceKm: 0.8 },
   { id: '1k', distanceKm: 1 },

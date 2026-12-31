@@ -1,24 +1,26 @@
 extends ../../../layouts/main
 
 block content
-
   include ../../../partials/tool-header
 
   //- Tool tracking to GTM
   include ../../../partials/tool-tracking
 
-  //- Plural forms, hardcoded Czech words for now (translations come later)
-  //- Fractional values (e.g. 30.7 seconds) always take the genitive singular
-  //- ("sekundy"/"minuty"), which happens to match the "few" (2-4) form here.
+  //- Plural word for a minute/second count, read from paceCalculator.plural.
+  //- Fractional values (e.g. 30.7 seconds) take the genitive singular
+  //- ("sekundy"/"minuty"), which matches the "few" (2-4) form in cs and sk.
   -
-    const pluralWord = (n, one, few, many) => {
+    const plural = (n, category) => {
+      const one = t('paceCalculator.plural.' + category + '.one')
+      const few = t('paceCalculator.plural.' + category + '.few')
+      const many = t('paceCalculator.plural.' + category + '.many')
       if (!Number.isInteger(n)) return few
       if (n === 1) return one
       if (n >= 2 && n <= 4) return few
       return many
     }
 
-  //- Czech labels for the standard race distances, keyed by id from the service
+  //- Labels for the standard race distances, keyed by id from the service
   -
     const raceLabels = {
       '400m': '400 m',
@@ -27,18 +29,47 @@ block content
       '3k': '3 km',
       '5k': '5 km',
       '10k': '10 km',
-      'half-marathon': 'Půlmaraton',
-      'marathon': 'Maraton',
+      'half-marathon': t('paceCalculator.races.halfMarathon'),
+      'marathon': t('paceCalculator.races.marathon'),
     }
 
-  - const formatKm = (n) => n.toLocaleString('cs-CZ', { maximumFractionDigits: 3 })
+  //- Number formatting follows the page language (decimal comma in both)
+  - const numLocale = lang === "sk" ? "sk-SK" : "cs-CZ"
+  - const formatNum = (n, digits) => n.toLocaleString(numLocale, { maximumFractionDigits: digits })
+  //- Same, but without thousands spaces, so the value can go back into an input
+  - const formatInputKm = (n) => n.toLocaleString(numLocale, { maximumFractionDigits: 4, useGrouping: false })
+
+  //- Chips under an input. kind is 'distance' or 'duration' and tells the page script how
+  //- to compare a typed value with each chip. Hidden until the page script enables them.
+  mixin chips(targetId, kind, label, items)
+    .race-chips(hidden data-target=targetId data-kind=kind role="group" aria-label=label)
+      each item in items
+        button.race-chip(type="button" data-value=item.value aria-pressed="false")= item.label
+
+  //- Race distance chips, built from the service's STANDARD_RACE_DISTANCES
+  - const raceChipItems = raceDistances.map((race) => ({ label: raceLabels[race.id], value: formatInputKm(race.distanceKm) }))
+
+  //- Common running paces in min:s per km, from 4:00 to 7:00
+  - const paceChipItems = ["04:00", "04:30", "05:00", "05:30", "06:00", "06:30", "07:00"].map((pace) => ({ label: pace.replace(/^0/, ""), value: pace }))
+
+  //- Distance text input (no number spinners), prefilled after a successful calculation
+  mixin distanceInput(id)
+    input.form-input(
+      id=id
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      name="distance"
+      required
+      placeholder="10"
+      value=result ? formatInputKm(result.distanceKm) : ""
+    )
 
   section.tool-layout.tool-layout--compact
     .container
-
       //- Error message
       if errorMessage
-        .alert.alert--error(role='alert' style='margin-bottom: var(--space-6)')
+        .alert.alert--error(role="alert" style="margin-bottom: var(--space-6)")
           p= errorMessage
 
       //- ── Result ──────────────────────────────────────────────
@@ -48,113 +79,128 @@ block content
         - const paceParts = durationToParts(result.paceSecondsPerKm)
         .tool-result.tool-result--compact
           .tool-result__header
-            span.tool-result__heading Výsledek
+            span.tool-result__heading= t("paceCalculator.result")
           .tool-result__content
-            p Tempo:
-              b= ' ' + formatDuration(result.paceSecondsPerKm) + ' /km'
-            p Čas:
-              b= ' ' + formatDuration(result.timeSeconds)
-            p Vzdálenost:
-              b= ' ' + formatKm(result.distanceKm) + ' km'
+            .pace-result
+              //- Left: the solved triple and the pace in other units
+              .pace-result__summary
+                .pace-stats
+                  //- The value that was solved for gets the black tile
+                  .pace-stat(class=activeForm === "pace" ? "pace-stat--solved" : null)
+                    span.pace-stat__label= t("paceCalculator.resultPace")
+                    span.pace-stat__value
+                      | #{ formatDuration(result.paceSecondsPerKm) }
+                      span.pace-stat__unit /km
+                  .pace-stat(class=activeForm === "time" ? "pace-stat--solved" : null)
+                    span.pace-stat__label= t("paceCalculator.resultTime")
+                    span.pace-stat__value= formatDuration(result.timeSeconds)
+                  .pace-stat(class=activeForm === "distance" ? "pace-stat--solved" : null)
+                    span.pace-stat__label= t("paceCalculator.resultDistance")
+                    span.pace-stat__value
+                      | #{ formatNum(result.distanceKm, 4) }
+                      span.pace-stat__unit km
 
-            h3 Tempo v různých jednotkách
-            ul
-              li #{paceParts.minutes} #{pluralWord(paceParts.minutes, 'minuta', 'minuty', 'minut')} a #{paceParts.seconds.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} #{pluralWord(paceParts.seconds, 'sekunda', 'sekundy', 'sekund')} na kilometr
-              li= result.speedKmh.toLocaleString('cs-CZ', { maximumFractionDigits: 2 }) + ' km/h'
-              li= result.speedMPerMin.toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' m/min'
-              li= result.speedMPerSec.toLocaleString('cs-CZ', { maximumFractionDigits: 2 }) + ' m/s'
+                h3.pace-result__title= t("paceCalculator.unitsTitle")
+                p.pace-result__sentence #{ paceParts.minutes } #{ plural(paceParts.minutes, 'minute') } #{ t('paceCalculator.and') } #{ formatNum(paceParts.seconds, 1) } #{ plural(paceParts.seconds, 'second') } #{ t('paceCalculator.perKilometer') }
+                ul.pace-units
+                  li.pace-units__item
+                    span.pace-units__value= formatNum(result.speedKmh, 2)
+                    span.pace-units__unit km/h
+                  li.pace-units__item
+                    span.pace-units__value= formatNum(result.speedMPerMin, 1)
+                    span.pace-units__unit m/min
+                  li.pace-units__item
+                    span.pace-units__value= formatNum(result.speedMPerSec, 2)
+                    span.pace-units__unit m/s
 
-            h3 Předpokládané časy na tratích
-            table
-              tbody
-                each race in result.racePredictions
-                  tr
-                    td= raceLabels[race.id]
-                    td= formatDuration(race.timeSeconds)
+              //- Right: predicted times, with the entered distance highlighted
+              .pace-result__races
+                h3.pace-result__title= t("paceCalculator.racesTitle")
+                table.pace-races
+                  tbody
+                    each race in result.racePredictions
+                      - const isCurrent = Math.abs(race.distanceKm - result.distanceKm) < 1e-9
+                      tr(class=isCurrent ? "is-current" : null)
+                        td= raceLabels[race.id]
+                        td= formatDuration(race.timeSeconds)
 
       //- ── Form 1: Tempo (pace mode) ────────────────────────────
       .tool-section
-        h2.tool-section__title Tempo
-        form.tool-form(method='POST' action='')
-          input(type='hidden' name='form_id' value='pace')
+        h2.tool-section__title= t("paceCalculator.paceTitle")
+        form.tool-form(method="POST" action="")
+          input(type="hidden" name="form_id" value="pace")
           .form-row
             .form-group
-              label.form-label(for='pace-time') Čas
-              input.form-input#pace-time(
-                type='text'
-                name='time'
+              label.form-label(for="pace-time")= t("paceCalculator.timeLabel")
+              input#pace-time.form-input(
+                type="text"
+                name="time"
                 required
-                placeholder='hh:mm:ss'
-                value=result ? formatDuration(result.timeSeconds) : ''
+                placeholder=t("paceCalculator.timePlaceholder")
+                aria-describedby="pace-time-hint"
+                value=result ? formatDuration(result.timeSeconds) : ""
               )
+              p#pace-time-hint.form-hint= t("paceCalculator.timeHint")
             .form-group
-              label.form-label(for='pace-distance') Vzdálenost (km)
-              input.form-input#pace-distance(
-                type='number'
-                name='distance'
-                step='0.001'
-                min='0'
-                required
-                value=result ? result.distanceKm.toFixed(3) : ''
-              )
-          button.btn.btn--primary(type='submit') Vypočítat tempo
+              label.form-label(for="pace-distance")= t("paceCalculator.distanceLabel")
+              +distanceInput("pace-distance")
+              +chips("pace-distance", "distance", t("paceCalculator.raceChipsLabel"), raceChipItems)
+          button.btn.btn--primary(type="submit")= t("paceCalculator.calculatePace")
 
       .tool-divider
 
       //- ── Form 2: Čas (time mode) ──────────────────────────────
       .tool-section
-        h2.tool-section__title Čas
-        form.tool-form(method='POST' action='')
-          input(type='hidden' name='form_id' value='time')
+        h2.tool-section__title= t("paceCalculator.timeTitle")
+        form.tool-form(method="POST" action="")
+          input(type="hidden" name="form_id" value="time")
           .form-row
             .form-group
-              label.form-label(for='time-pace') Tempo (min:s / km)
-              input.form-input#time-pace(
-                type='text'
-                name='pace'
+              label.form-label(for="time-pace")= t("paceCalculator.paceLabel")
+              input#time-pace.form-input(
+                type="text"
+                name="pace"
                 required
-                placeholder='mm:ss'
-                value=result ? formatDuration(result.paceSecondsPerKm) : ''
+                placeholder=t("paceCalculator.pacePlaceholder")
+                value=result ? formatDuration(result.paceSecondsPerKm) : ""
               )
+              +chips("time-pace", "duration", t("paceCalculator.paceChipsLabel"), paceChipItems)
             .form-group
-              label.form-label(for='time-distance') Vzdálenost (km)
-              input.form-input#time-distance(
-                type='number'
-                name='distance'
-                step='0.001'
-                min='0'
-                required
-                value=result ? result.distanceKm.toFixed(3) : ''
-              )
-          button.btn.btn--primary(type='submit') Vypočítat čas
+              label.form-label(for="time-distance")= t("paceCalculator.distanceLabel")
+              +distanceInput("time-distance")
+              +chips("time-distance", "distance", t("paceCalculator.raceChipsLabel"), raceChipItems)
+          button.btn.btn--primary(type="submit")= t("paceCalculator.calculateTime")
 
       .tool-divider
 
       //- ── Form 3: Vzdálenost (distance mode) ───────────────────
       .tool-section
-        h2.tool-section__title Vzdálenost
-        form.tool-form(method='POST' action='')
-          input(type='hidden' name='form_id' value='distance')
+        h2.tool-section__title= t("paceCalculator.distanceTitle")
+        form.tool-form(method="POST" action="")
+          input(type="hidden" name="form_id" value="distance")
           .form-row
             .form-group
-              label.form-label(for='distance-time') Čas
-              input.form-input#distance-time(
-                type='text'
-                name='time'
+              label.form-label(for="distance-time")= t("paceCalculator.timeLabel")
+              input#distance-time.form-input(
+                type="text"
+                name="time"
                 required
-                placeholder='hh:mm:ss'
-                value=result ? formatDuration(result.timeSeconds) : ''
+                placeholder=t("paceCalculator.timePlaceholder")
+                aria-describedby="distance-time-hint"
+                value=result ? formatDuration(result.timeSeconds) : ""
               )
+              p#distance-time-hint.form-hint= t("paceCalculator.timeHint")
             .form-group
-              label.form-label(for='distance-pace') Tempo (min:s / km)
-              input.form-input#distance-pace(
-                type='text'
-                name='pace'
+              label.form-label(for="distance-pace")= t("paceCalculator.paceLabel")
+              input#distance-pace.form-input(
+                type="text"
+                name="pace"
                 required
-                placeholder='mm:ss'
-                value=result ? formatDuration(result.paceSecondsPerKm) : ''
+                placeholder=t("paceCalculator.pacePlaceholder")
+                value=result ? formatDuration(result.paceSecondsPerKm) : ""
               )
-          button.btn.btn--primary(type='submit') Vypočítat vzdálenost
+              +chips("distance-pace", "duration", t("paceCalculator.paceChipsLabel"), paceChipItems)
+          button.btn.btn--primary(type="submit")= t("paceCalculator.calculateDistance")
 
       .tool-divider
 
@@ -168,4 +214,7 @@ block content
     include ../../../partials/tool-related
 
   if result || errorMessage
-    +toolUseEvent('pace-calculator', 'health', 'form', formId, null, result ? 'success' : 'error')
+    +toolUseEvent("pace-calculator", "health", "form", formId, null, result ? "success" : "error")
+
+  //- Page script for the chips
+  script(src="/js/tools/pace-calculator.js" defer)

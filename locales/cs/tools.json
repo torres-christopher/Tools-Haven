@@ -30,7 +30,7 @@
       "item3": "Vhodné pro češtinu i běžné latinkové texty",
       "item4": "Odhad vět a doby čtení je orientační",
       "item5": "$t(common.worksWithoutJs)"
-    }    
+    }
   },
   "caseConverter": {
     "placeholder": "$t(common.textPlaceholder)",
@@ -196,6 +196,38 @@
       "5": "Pátek",
       "6": "Sobota",
       "7": "Neděle"
+    }
+  },
+  "paceCalculator": {
+    "paceTitle": "Tempo",
+    "timeTitle": "Čas",
+    "distanceTitle": "Vzdálenost",
+    "timeLabel": "Čas",
+    "distanceLabel": "Vzdálenost (km)",
+    "paceLabel": "Tempo (min:s / km)",
+    "timePlaceholder": "hh:mm:ss",
+    "pacePlaceholder": "mm:ss",
+    "timeHint": "hh:mm:ss, mm:ss nebo jen sekundy, např. 1:23:45 nebo 45:07. Úvodní nuly nejsou potřeba.",
+    "calculatePace": "Vypočítat tempo",
+    "calculateTime": "Vypočítat čas",
+    "calculateDistance": "Vypočítat vzdálenost",
+    "result": "Výsledek",
+    "resultPace": "Tempo",
+    "resultTime": "Čas",
+    "resultDistance": "Vzdálenost",
+    "unitsTitle": "Tempo v různých jednotkách",
+    "and": "a",
+    "perKilometer": "na kilometr",
+    "racesTitle": "Předpokládané časy na tratích",
+    "raceChipsLabel": "Závodní vzdálenosti",
+    "paceChipsLabel": "Běžná tempa",
+    "races": {
+      "halfMarathon": "Půlmaraton",
+      "marathon": "Maraton"
+    },
+    "plural": {
+      "minute": { "one": "minuta", "few": "minuty", "many": "minut" },
+      "second": { "one": "sekunda", "few": "sekundy", "many": "sekund" }
     }
   }
 }

@@ -39,6 +39,24 @@ describe(path, () => {
       .expect(200)
   })
 
+  // Decimal comma in the distance, as Czech users type it
+  it('Returns 200 on POST for distance with a decimal comma', async () => {
+    await request(app)
+      .post(path)
+      .type('form')
+      .send({ form_id: 'pace', time: '01:20:25', distance: '21,0975' })
+      .expect(200)
+  })
+
+  // Zero time parses to 0 seconds and fails .positive()
+  it('Returns 400 on POST for zero time', async () => {
+    await request(app)
+      .post(path)
+      .type('form')
+      .send({ form_id: 'pace', time: '00:00', distance: '10' })
+      .expect(400)
+  })
+
   // Letters in the time fail the regex
   it('Returns 400 on POST for time containing letters', async () => {
     await request(app)
@@ -118,6 +136,15 @@ describe(path, () => {
       .type('form')
       .send({ form_id: 'distance', time: '45:00', pace: '05:00' })
       .expect(200)
+  })
+
+  // Zero pace would divide by zero, fails .positive()
+  it('Returns 400 on POST for zero pace', async () => {
+    await request(app)
+      .post(path)
+      .type('form')
+      .send({ form_id: 'distance', time: '45:00', pace: '0' })
+      .expect(400)
   })
 
   // Missing pace field fails z.string()

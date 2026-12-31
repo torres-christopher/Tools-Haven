@@ -11,6 +11,7 @@ import {
   calculatePace,
   calculateTime,
   calculateDistance,
+  STANDARD_RACE_DISTANCES,
 } from './pace-calculator.service.js'
 import { paceCalculatorFaq as faq } from './pace-calculator.faq.js'
 import { formatDuration, durationToParts } from '../../../../shared/utils/duration.js'
@@ -26,6 +27,7 @@ export const getPaceCalculator = catchAsync(async (req, res) => {
   res.render('pages/tools/health/pace-calculator', {
     ...buildSeoMeta(buildToolSeoInput(tool, lang)),
     faq,
+    raceDistances: STANDARD_RACE_DISTANCES,
   })
 })
 
@@ -95,6 +97,7 @@ export const postPaceCalculator = catchAsync(async (req, res) => {
   res.status(status).render('pages/tools/health/pace-calculator', {
     ...buildSeoMeta(buildToolSeoInput(tool, lang)),
     faq,
+    raceDistances: STANDARD_RACE_DISTANCES,
     result,
     // What form was activated
     formId: formType,
