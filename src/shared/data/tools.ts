@@ -211,4 +211,34 @@ export const tools: ToolsDetails[] = [
     },
     featured: null,
   },
+  {
+    id: 'pace-calculator',
+    title: {
+      cs: 'Běžecká kalkulačka',
+      sk: 'Bežecká kalkulačka',
+    },
+    seoTitle: {
+      cs: 'Běžecká kalkulačka - tempo, čas a vzdálenost běhu',
+      sk: 'Bežecká kalkulačka - tempo, čas a vzdialenosť behu',
+    },
+    description: {
+      cs: 'Spočítejte tempo, čas nebo vzdálenost běhu. Kalkulačka převede tempo na rychlost v km/h a odhadne váš čas na 5 km, 10 km, půlmaraton i maraton.',
+      sk: 'Vypočítajte tempo, čas alebo vzdialenosť behu. Kalkulačka prevedie tempo na rýchlosť v km/h a odhadne váš čas na 5 km, 10 km, polmaratón aj maratón.',
+    },
+    slug: {
+      cs: 'bezecka-kalkulacka',
+      sk: 'bezecka-kalkulacka',
+    },
+    categoryName: {
+      cs: 'Zdravotní nástroje',
+      sk: 'Zdravotné nástroje',
+    },
+    categoryPath: '/health',
+    icon: '👟',
+    enabled: {
+      cs: true,
+      sk: false,
+    },
+    featured: null,
+  },
 ]

@@ -2143,6 +2143,227 @@ input[type='date'] {
   }
 }
 
+/* ── Pace calculator ────────────────────── */
+
+/* Race chips under the distance inputs */
+.race-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-3);
+}
+
+.race-chips[hidden] {
+  display: none;
+}
+
+.race-chip {
+  padding: var(--space-1) 10px;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--c-text-muted);
+  background: var(--c-bg-alt);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.race-chip:hover {
+  color: var(--c-text);
+  border-color: var(--c-border-strong);
+}
+
+.race-chip:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}
+
+.race-chip[aria-pressed='true'] {
+  color: var(--c-text-inverse);
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+}
+
+/* Result: summary on the left, race predictions on the right */
+.pace-result {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-8);
+}
+
+.pace-result__races {
+  padding-left: var(--space-8);
+  border-left: 1px solid var(--c-border);
+}
+
+.pace-result__title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Pace, time and distance tiles */
+.pace-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.pace-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--c-bg-alt);
+  border-radius: var(--radius-md);
+}
+
+.pace-stat--solved {
+  color: var(--c-text-inverse);
+  background: var(--c-primary);
+}
+
+.pace-stat__label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pace-stat--solved .pace-stat__label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pace-stat__value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.pace-stat__unit {
+  margin-left: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* Pace in other units */
+.pace-result__sentence {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-base);
+}
+
+.pace-units {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.pace-units__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+}
+
+.pace-units__value {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pace-units__unit {
+  font-size: var(--text-sm);
+  color: var(--c-text-muted);
+}
+
+/* Race prediction table */
+.pace-races {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pace-races tr {
+  border-top: 1px solid var(--c-border);
+}
+
+.pace-races tr:last-child {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.pace-races td {
+  padding: var(--space-2) var(--space-3);
+  color: var(--c-text-muted);
+}
+
+.pace-races td:last-child {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The row matching the distance that was entered */
+.pace-races tr.is-current td {
+  color: var(--c-text);
+  font-weight: 600;
+  background: var(--c-bg-alt);
+}
+
+@media (max-width: 768px) {
+  .pace-result {
+    grid-template-columns: 1fr;
+  }
+
+  .pace-result__races {
+    padding-left: 0;
+    padding-top: var(--space-6);
+    border-left: none;
+    border-top: 1px solid var(--c-border);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Pace across the full width, time and distance side by side */
+  .pace-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pace-stat--solved {
+    grid-column: 1 / -1;
+  }
+
+  .pace-stat__value {
+    font-size: var(--text-xl);
+  }
+
+  /* Speeds flow onto as many lines as they need */
+  .pace-units {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
 /* ── Czech tools  ─────────────────────────────── */
 /* Inflation calculator */
 

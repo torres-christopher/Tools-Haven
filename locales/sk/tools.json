@@ -197,5 +197,37 @@
       "6": "Sobota",
       "7": "Nedeľa"
     }
+  },
+  "paceCalculator": {
+    "paceTitle": "Tempo",
+    "timeTitle": "Čas",
+    "distanceTitle": "Vzdialenosť",
+    "timeLabel": "Čas",
+    "distanceLabel": "Vzdialenosť (km)",
+    "paceLabel": "Tempo (min:s / km)",
+    "timePlaceholder": "hh:mm:ss",
+    "pacePlaceholder": "mm:ss",
+    "timeHint": "hh:mm:ss, mm:ss alebo len sekundy, napr. 1:23:45 alebo 45:07. Úvodné nuly nie sú potrebné.",
+    "calculatePace": "Vypočítať tempo",
+    "calculateTime": "Vypočítať čas",
+    "calculateDistance": "Vypočítať vzdialenosť",
+    "result": "Výsledok",
+    "resultPace": "Tempo",
+    "resultTime": "Čas",
+    "resultDistance": "Vzdialenosť",
+    "unitsTitle": "Tempo v rôznych jednotkách",
+    "and": "a",
+    "perKilometer": "na kilometer",
+    "racesTitle": "Predpokladané časy na tratiach",
+    "raceChipsLabel": "Pretekárske vzdialenosti",
+    "paceChipsLabel": "Bežné tempá",
+    "races": {
+      "halfMarathon": "Polmaratón",
+      "marathon": "Maratón"
+    },
+    "plural": {
+      "minute": { "one": "minúta", "few": "minúty", "many": "minút" },
+      "second": { "one": "sekunda", "few": "sekundy", "many": "sekúnd" }
+    }
   }
 }
