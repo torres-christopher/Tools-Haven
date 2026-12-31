@@ -22,7 +22,7 @@ nav.site-nav
         else
           li: a(href=`/${lang}/text/pocet-znaku`) #{ t('common:nav.category.text.wordCount') }
           li: a(href=`/${lang}/text/prevod-velikosti-znaku`) #{ t('common:nav.category.text.caseConverter') }
-    
+
     //- Developer tools
     li.site-nav__item.site-nav__item--dropdown
       button.site-nav__link.site-nav__dropdown-toggle(aria-expanded="false") #{ t('common:nav.category.developer.title') }
@@ -48,13 +48,13 @@ nav.site-nav
             stroke-linecap="round"
             stroke-linejoin="round"
           )
-      ul.site-nav__dropdown        
+      ul.site-nav__dropdown
         if lang === "sk"
           li: a(href=`/${lang}/datetime/datumova-kalkulacka`) #{ t('common:nav.category.datetime.dateCalculator') }
         else
           li: a(href=`/${lang}/datetime/datumovy-kalkulator`) #{ t('common:nav.category.datetime.dateCalculator') }
         li: a(href=`/${lang}/datetime/kalkulacka-veku`) #{ t('common:nav.category.datetime.ageCalculator') }
-    
+
     //- Health tools
     li.site-nav__item.site-nav__item--dropdown
       button.site-nav__link.site-nav__dropdown-toggle(aria-expanded="false") #{ t('common:nav.category.health.title') }
@@ -68,7 +68,8 @@ nav.site-nav
           )
       ul.site-nav__dropdown
         li: a(href=`/${lang}/health/bmi-kalkulacka`) #{ t('common:nav.category.health.bmiKalkulacka') }
-    
+        li: a(href=`/${lang}/health/bezecka-kalkulacka`) #{ t('common:nav.category.health.paceCalculator') }
+
     //- Local tools
     li.site-nav__item.site-nav__item--dropdown
       button.site-nav__link.site-nav__dropdown-toggle(aria-expanded="false") #{ t('common:nav.category.local.title') }
