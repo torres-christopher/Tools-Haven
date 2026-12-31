@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    env: { TZ: 'UTC' },
     include: ['src/**/*.test.ts'],
     exclude: ['tests/e2e/**'],
     coverage: {
