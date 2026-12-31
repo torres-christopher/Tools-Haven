@@ -12,20 +12,21 @@
       "developer": {
         "title": "Vývojářské",
         "jsonValidator": "JSON validator"
-        },
+      },
       "datetime": {
         "title": "Datumy",
         "dateCalculator": "Datumový kalkulátor",
         "ageCalculator": "Kalkulačka věku"
-        },
+      },
       "health": {
         "title": "Zdraví",
-        "bmiKalkulacka": "BMI kalkulačka"
-        },
+        "bmiKalkulacka": "BMI kalkulačka",
+        "paceCalculator": "Běžecká kalkulačka"
+      },
       "local": {
         "title": "Lokální data",
         "inflacniKalkulacka": "Inflační kalkulačka"
-        }
+      }
     }
   },
   "footer": {

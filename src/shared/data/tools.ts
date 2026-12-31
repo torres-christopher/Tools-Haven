@@ -209,7 +209,7 @@ export const tools: ToolsDetails[] = [
       cs: true,
       sk: false,
     },
-    featured: null,
+    featured: 7,
   },
   {
     id: 'pace-calculator',
@@ -239,6 +239,6 @@ export const tools: ToolsDetails[] = [
       cs: true,
       sk: false,
     },
-    featured: null,
+    featured: 8,
   },
 ]
